@@ -3,193 +3,60 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090b14">
-  <meta name="description" content="NEXORA — İlgi alanlarını keşfet, topluluklara katıl ve paylaş.">
-  <title>NEXORA — Topluluğunu Keşfet</title>
+  <meta name="theme-color" content="#090914">
+  <meta name="description" content="NEXORA — Instagram kullanıcı adı paylaşım sohbeti.">
+  <title>NEXORA — Instagram Sohbeti</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=role-self-assign-9">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css?v=instagram-chat-1">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="config.js"></script>
-  <script defer src="app.js?v=role-self-assign-9"></script>
+  <script defer src="app.js?v=instagram-chat-1"></script>
 </head>
 <body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <header class="topbar">
-    <a class="brand" href="#" aria-label="NEXORA ana sayfa"><span class="brand-mark">N</span><span>NEXORA<span class="brand-dot">.</span></span></a>
-    <div class="top-search"><button id="global-search-open" class="global-search-trigger" type="button" aria-label="Ara"><span>⌕</span><span>Profil veya topluluk ara...</span><kbd>⌘ K</kbd></button></div><div class="top-actions"><span id="connection-state" class="connection hidden"><i></i> Bağlanıyor</span><button id="auth-open" class="btn btn-primary" style="display:none">Giriş yap</button></div>
-  </header>
-  <section id="welcome-screen" class="welcome-screen">
-    <div class="welcome-glow"></div>
-    <div class="welcome-content">
-      <div class="welcome-kicker"><span></span> YENİ NESİL TOPLULUK PLATFORMU</div>
-      <div class="welcome-logo">NEXORA<span>.</span></div>
-      <h1>İnternetin yeni buluşma noktası.<br><span>Senin topluluğun, senin dünyan.</span></h1>
-      <p>NEXORA sizin platformunuz. İlgi alanlarını keşfedin, fikirlerinizi özgürce paylaşın ve aynı tutkuları taşıyan insanlarla bir araya gelin. Burada her fikir yeni bir topluluğun başlangıcı olabilir.</p>
-      <div class="welcome-actions">
-        <button id="welcome-login" class="btn btn-primary">Giriş Yap <b>↗</b></button>
-        <button id="welcome-register" class="btn btn-outline">Kayıt Ol</button>
-      </div>
-      <div class="welcome-foot">Birlikte keşfet. Birlikte üret. Birlikte büyü.</div>
-    </div>
-    <div class="welcome-art" aria-hidden="true"><div class="welcome-ring ring-one"></div><div class="welcome-ring ring-two"></div><div class="welcome-core">N</div></div>
-  </section>
-  <div class="layout hidden">
-    <aside class="sidebar">
-      <div class="side-label">MENÜ</div>
-      <button class="nav-item active" data-view="home"><span>⌂</span> Ana sayfa</button>
-      <button class="nav-item" data-view="communities"><span>◈</span> Topluluklar</button>
-      <button class="nav-item" data-view="friends"><span>♧</span> Arkadaşlar</button>
-      <button class="nav-item" data-view="messages"><span>✉</span> Mesajlar</button>
-      <button class="nav-item" data-view="profile"><span>◎</span> Profilim</button><button class="nav-item" data-view="settings"><span>⚙</span> Hesap</button><button class="nav-item hidden" id="admin-nav" data-view="admin"><span>♛</span> Kurucu Paneli</button>
-      <div class="side-card"><div class="side-orb">N</div><strong>Birlikte daha güçlüyüz.</strong><p>İlgi alanlarını paylaş, yeni insanlarla tanış.</p></div>
-      <div class="sidebar-profile" id="sidebar-profile"><div class="sidebar-profile-avatar" id="sidebar-profile-avatar">N</div><div class="sidebar-profile-copy"><strong id="sidebar-profile-name">Profil</strong><small id="sidebar-profile-username">@kullanıcı</small></div><button id="sidebar-logout" type="button" title="Çıkış yap">↗</button></div><div class="side-foot">NEXORA <span>EARLY ACCESS</span><small>© 2026 NEXORA</small></div>
-    </aside>
-    <main class="main">
-      <section id="view-home" class="view active">
-        <div class="home-hero"><div class="eyebrow">YENİ NESİL TOPLULUK PLATFORMU</div><h1>NEXORA<span class="gradient-text">.</span></h1><p>İlgi alanlarını keşfet. Topluluğunu bul. İnsanlarla bağlantı kur.</p><div class="home-hero-actions"><button class="btn btn-primary" data-go="communities">Toplulukları keşfet ↗</button><button class="btn btn-quiet" data-go="friends">Arkadaşlarını bul</button></div></div>
-        <div class="section-row"><h2 class="section-title">Toplulukları keşfet</h2><button class="text-link" data-go="communities">Tümünü gör ↗</button></div>
-        <div id="home-community-list" class="community-grid"><div class="loading">Topluluklar yükleniyor...</div></div>
-        <div class="home-friends-strip card"><div><div class="eyebrow">BAĞLANTILAR</div><h2>Yeni insanlarla tanış.</h2><p>Arkadaşlarını ekle ve onlarla özel mesajlaş.</p></div><button class="btn btn-primary" data-go="friends">Arkadaş ekle +</button></div>
-      </section>
-      <section id="view-communities" class="view">
-        <div class="page-heading"><div><div class="eyebrow">AYNI FREKANSTA BULUŞ</div><h1>Topluluklar<span class="gradient-text">.</span></h1><p>İlgini çeken topluluklara katıl veya kendi alanını oluştur.</p></div></div>
-        <form id="community-form" class="card community-create"><div><h2>Yeni bir alan oluştur</h2><p>İlgi alanını bir topluluğa dönüştür.</p></div><div class="form-grid"><input id="community-name" maxlength="48" placeholder="Topluluk adı" required><input id="community-slug" maxlength="56" placeholder="adres-adi" required><textarea id="community-description" maxlength="280" placeholder="Topluluğunu kısaca tanıt..."></textarea><label>Görünürlük<select id="community-visibility"><option value="public">Herkese açık</option><option value="private">Gizli (Private)</option></select></label></div><button class="btn btn-primary" type="submit">Topluluk oluştur +</button></form>
-        <div class="section-row"><h2 class="section-title">Toplulukları keşfet</h2><span id="community-count" class="muted"></span></div><div id="community-list" class="community-grid"><div class="loading">Topluluklar yükleniyor...</div></div><div id="community-requests" class="card community-requests hidden"><h2 class="section-title">Katılma istekleri</h2><div id="community-request-list"></div></div>
-      </section>
-      <section id="view-community-room" class="view">
-        <div class="page-heading room-heading"><div class="room-heading-top"><div><div class="eyebrow">TOPLULUK ALANI</div><h1 id="room-title">Topluluk</h1><p id="room-description">Topluluk kanalları, odaları ve üyeleri.</p></div><div class="room-heading-actions"><button class="btn btn-quiet hidden" id="community-settings-open" type="button">⚙ Ayarlar</button><button class="btn btn-quiet" id="room-back">← Topluluklara dön</button></div></div></div>
-        <div class="card room-shell room-workspace">
-          <aside class="room-sidebar">
-            <div class="room-sidebar-section room-channels-section">
-              <div class="room-sidebar-heading"><span>KANALLAR</span><button id="channel-create-toggle" class="room-add-inline hidden" type="button" title="Kanal oluştur">+</button></div>
-              <form id="channel-create-form" class="room-inline-form hidden"><input id="channel-name" maxlength="32" placeholder="Yeni kanal adı" required><button class="btn btn-primary" type="submit">Ekle</button></form>
-              <div id="room-channel-list"><div class="empty-note">Kanallar henüz yüklenmedi.</div></div>
-              <button id="room-create-toggle" class="btn btn-quiet room-create-trigger hidden" type="button">+ Yeni oda oluştur</button>
-              <form id="room-create-form" class="room-inline-form hidden">
-                <select id="room-create-channel" required aria-label="Kanal seç"></select>
-                <input id="room-name" maxlength="32" placeholder="Oda adı" required>
-                <input id="room-topic" maxlength="120" placeholder="Oda açıklaması (isteğe bağlı)">
-                <button class="btn btn-primary" type="submit">Oda oluştur</button>
-              </form>
-              <div class="voice-create-row"><button id="voice-create-toggle" class="btn btn-quiet room-create-trigger hidden" type="button">+ Ses kanalı oluştur</button><form id="voice-create-form" class="room-inline-form hidden"><input id="voice-channel-name" maxlength="32" placeholder="Ses kanalı adı" required><button class="btn btn-primary" type="submit">Ses kanalı oluştur</button></form></div>
-            </div>
-            <div class="room-sidebar-account" id="room-sidebar-account"><div class="sidebar-profile-avatar" id="room-profile-avatar">N</div><div class="sidebar-profile-copy"><strong id="room-profile-name">Profil</strong><small id="room-profile-username">@kullanıcı</small></div></div>
-          </aside>
-          <section class="room-main">
-            <div class="room-active-heading"><div><div class="eyebrow" id="room-channel-name">GENEL</div><h2 id="active-room-title"># sohbet</h2><p id="active-room-topic">Topluluğun genel sohbet odası</p></div></div>
-            <div id="room-messages" class="room-messages"><div class="loading">Mesajlar yükleniyor...</div></div>
-            <form id="room-form" class="room-compose">
-              <div class="room-input-row"><textarea id="room-message" maxlength="1200" placeholder="Bu odaya bir mesaj yaz..." aria-label="Mesaj"></textarea><button type="submit" class="icon-action send-action" aria-label="Mesaj gönder" title="Gönder">➤</button></div>
-              <div class="room-compose-actions">
-                <label class="icon-action" for="room-file" aria-label="Dosya ekle" title="Dosya ekle">📎</label>
-                <input id="room-file" type="file" accept="image/jpeg,image/png,image/webp,audio/webm,audio/ogg,audio/mp4,audio/mpeg,audio/wav" hidden>
-                <button type="button" class="icon-action" id="record-audio" aria-label="Ses kaydet" title="Ses kaydet">🎙</button>
-                <span id="record-status" class="muted"></span><span id="room-file-name" class="muted"></span>
-              </div>
-            </form>
-          </section>
-          <aside class="room-members-sidebar"><div class="room-sidebar-heading"><span>ÜYELER</span><span id="room-member-count" class="muted">0</span></div><div id="room-member-list" class="room-member-list"><div class="empty-note">Üye listesi henüz yüklenmedi.</div></div></aside>
-        </div>
-      </section>
-      <section id="view-friends" class="view">
-        <div class="page-heading"><div><div class="eyebrow">BAĞLANTILARIN</div><h1>Arkadaşlar<span class="gradient-text">.</span></h1><p>Kullanıcı ara, istek gönder ve bağlantı kur.</p></div></div>
-        <div class="card friends-search-card"><label for="friend-search">Kullanıcı adıyla ara</label><div class="friends-search-row"><input id="friend-search" maxlength="24" placeholder="örn. nexora_user"><button id="friend-search-btn" class="btn btn-primary" type="button">Ara</button></div><div id="friend-search-results"></div></div>
-        <div class="card friends-panel"><h2>Gelen istekler</h2><div id="friend-incoming"><div class="loading">Yükleniyor...</div></div></div>
-        <div class="card friends-panel"><h2>Gönderdiğim istekler</h2><div id="friend-outgoing"><div class="loading">Yükleniyor...</div></div></div>
-        <div class="card friends-panel"><h2>Arkadaşların</h2><div id="friend-list"><div class="loading">Yükleniyor...</div></div></div>
-      </section>
-      <section id="view-messages" class="view">
-        <div class="page-heading"><div><div class="eyebrow">ÖZEL SOHBETLER</div><h1>Mesajlar<span class="gradient-text">.</span></h1><p>Yalnızca arkadaşlarınla özel mesajlaş.</p></div></div>
-        <div class="dm-layout card"><aside id="dm-conversations" class="dm-conversations"><div class="loading">Sohbetler yükleniyor...</div></aside><section class="dm-thread"><div id="dm-thread-head" class="dm-thread-head">Bir arkadaş seç</div><div id="dm-thread-messages" class="dm-thread-messages"><div class="room-empty">Mesajlaşmaya başlamak için soldan bir arkadaş seç.</div></div><form id="dm-form" class="dm-compose"><input id="dm-input" maxlength="2000" placeholder="Mesajını yaz..." disabled><button id="dm-send" class="icon-action send-action" type="submit" aria-label="Mesaj gönder" disabled>➤</button></form></section></div>
-      </section>
-      <section id="view-profile" class="view">
-        <div class="page-heading"><div><div class="eyebrow">SENİN ALANIN</div><h1>Profilim<span class="gradient-text">.</span></h1><p>Topluluğa kendini tanıt.</p></div></div>
-        <form id="profile-form" class="card profile-card"><div class="profile-avatar-wrap"><div class="profile-avatar" id="profile-avatar">N</div><img id="profile-avatar-image" class="profile-avatar-image hidden" alt="Profil fotoğrafı"><label class="btn btn-quiet avatar-upload-label" for="avatar-file">Fotoğraf yükle</label><input id="avatar-file" type="file" accept="image/png,image/jpeg,image/webp" hidden><small>JPG, PNG veya WebP - En fazla 5 MB</small></div><div class="profile-fields"><label>Görünen ad<input id="profile-display" maxlength="40" required></label><label>Biyografi<textarea id="profile-bio" maxlength="160" placeholder="Kendinden biraz bahset..."></textarea></label><button class="btn btn-primary" type="submit">Profili kaydet</button></div></form>
-        <div class="card profile-note"><div><strong>Profilin senin dijital alanın.</strong><p>Kullanıcı adın ve biyografin herkese açık profilinde görüntülenir. E-posta adresin paylaşılmaz.</p></div></div>
-      </section>
-      <section id="view-settings" class="view">
-        <div class="page-heading"><div><div class="eyebrow">HESAP MERKEZİ</div><h1>Hesap<span class="gradient-text">.</span></h1><p>Kullanıcı adını ve giriş güvenliğini yönet.</p></div></div>
-        <section class="card settings-card theme-settings-card" aria-labelledby="theme-settings-title">
-          <div class="settings-card-heading"><span class="settings-icon">◐</span><div><div class="eyebrow">GÖRÜNÜM</div><h2 id="theme-settings-title">Görünümünü kişiselleştir</h2><p>NEXORA'yı açık veya koyu kullan; vurgu rengini kendi zevkine göre belirle.</p></div></div>
-          <div class="theme-controls">
-            <label>Arayüz teması<select id="theme-mode"><option value="dark">Karanlık</option><option value="light">Aydınlık</option></select></label>
-            <label>Vurgu rengi<div class="theme-color-row"><input id="theme-accent" type="color" value="#9ab99f"><span id="theme-accent-value">#9AB99F</span></div></label>
-          </div>
-          <div class="theme-presets" aria-label="Hazır vurgu renkleri">
-            <button type="button" class="theme-swatch" data-theme-color="#9AB99F" style="--swatch:#9ab99f" aria-label="Adaçayı yeşili"></button>
-            <button type="button" class="theme-swatch" data-theme-color="#8B7CF6" style="--swatch:#8b7cf6" aria-label="Mor"></button>
-            <button type="button" class="theme-swatch" data-theme-color="#4C9BE8" style="--swatch:#4c9be8" aria-label="Mavi"></button>
-            <button type="button" class="theme-swatch" data-theme-color="#D18A55" style="--swatch:#d18a55" aria-label="Turuncu"></button>
-            <button type="button" class="theme-swatch" data-theme-color="#D46B91" style="--swatch:#d46b91" aria-label="Pembe"></button>
-            <button type="button" class="theme-swatch" data-theme-color="#4BAF9A" style="--swatch:#4baf9a" aria-label="Turkuaz"></button>
-          </div>
-          <p class="settings-help">Seçimlerin bu cihazda otomatik olarak saklanır.</p>
-        </section>
-        <form id="username-change-form" class="card settings-card username-settings-card">
-          <div class="settings-card-heading"><span class="settings-icon">＠</span><div><div class="eyebrow">KULLANICI ADI</div><h2>Kullanıcı adını değiştir</h2><p>Güvenlik için mevcut şifren istenir. Kullanıcı adını 7 günde bir değiştirebilirsin.</p></div></div>
-          <label>Yeni kullanıcı adı<input id="new-username" minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]+" autocomplete="username" required placeholder="yeni_kullanici_adi"></label>
-          <label>Mevcut şifren<input id="username-current-password" type="password" autocomplete="current-password" required></label>
-          <div id="username-change-message" class="form-message" role="status"></div>
-          <button class="btn btn-primary" type="submit">Kullanıcı adını güncelle</button>
-          <small id="username-change-limit" class="settings-help">Kullanıcı adı değişikliği 7 günde bir yapılabilir.</small>
-        </form>
-        <form id="password-change-form" class="card settings-card">
-          <div><div class="eyebrow">ŞİFRE GÜVENLİĞİ</div><h2>Şifre değiştir</h2><p>Değişiklik için mevcut şifreni doğrulaman gerekir.</p></div>
-          <label>Mevcut şifre<input id="current-password" type="password" autocomplete="current-password" required></label>
-          <label>Yeni şifre<input id="new-password" type="password" minlength="8" autocomplete="new-password" required></label>
-          <label>Yeni şifreyi tekrar gir<input id="confirm-password" type="password" minlength="8" autocomplete="new-password" required></label>
-          <button class="btn btn-primary" type="submit">Şifreyi güncelle</button>
-          <div id="password-change-message" class="form-message" role="status"></div>
-        </form>
-        <div class="card settings-card">
-          <div class="eyebrow">EK HESAP KORUMASI</div><h2>İki faktörlü doğrulama</h2>
-          <p>Authenticator uygulamasındaki tek kullanımlık kodla hesabına ek koruma ekle.</p>
-          <div id="mfa-status" class="mfa-status">Durum kontrol ediliyor...</div>
-          <button id="mfa-start" class="btn btn-primary" type="button">2FA kurulumunu başlat</button>
-          <div id="mfa-setup" class="mfa-setup hidden">
-            <p>QR kodunu authenticator uygulamanla tara. Tarayamıyorsan aşağıdaki anahtarı uygulamaya elle ekleyebilirsin.</p>
-            <img id="mfa-qr" alt="İki faktörlü doğrulama QR kodu">
-            <p class="mfa-secret-label">Kurulum anahtarı</p><code id="mfa-secret"></code>
-            <form id="mfa-verify-form"><label>Uygulamadaki 6 haneli kod<input id="mfa-setup-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required></label><button class="btn btn-primary" type="submit">Doğrula ve etkinleştir</button></form>
-          </div>
-          <button id="mfa-disable" class="btn btn-quiet hidden" type="button">2FA'yı devre dışı bırak</button>
-          <p class="settings-help">Kurulum tamamlandığında sonraki girişlerinde bu kod istenir. Kurulum anahtarını kimseyle paylaşma.</p>
-        </div>
-        <section class="card settings-card preference-settings-card">
-          <div class="settings-card-heading"><span class="settings-icon">☷</span><div><div class="eyebrow">KULLANIM TERCİHLERİ</div><h2>Arayüz davranışı</h2><p>Görünümü ve hareket yoğunluğunu kendi kullanımına göre ayarla.</p></div></div>
-          <label class="setting-switch-row"><span><strong>Kompakt görünüm</strong><small>Kart ve liste aralıklarını azaltır.</small></span><input id="pref-compact" type="checkbox"></label>
-          <label class="setting-switch-row"><span><strong>Animasyonları azalt</strong><small>Geçişleri ve hareketli efektleri sadeleştirir.</small></span><input id="pref-reduced-motion" type="checkbox"></label>
-        </section>
-        <section class="card settings-card session-settings-card">
-          <div class="settings-card-heading"><span class="settings-icon">⌑</span><div><div class="eyebrow">OTURUM GÜVENLİĞİ</div><h2>Aktif oturumların</h2><p>Bu cihaz dışındaki oturumlarını kapatabilirsin. Bu işlem diğer cihazlarda yeniden giriş gerektirir.</p></div></div>
-          <button id="signout-other-sessions" class="btn btn-quiet" type="button">Diğer cihazlardaki oturumları kapat</button>
-          <p id="session-settings-message" class="settings-help" role="status"></p>
-        </section>
-        <section class="card settings-card voice-settings-card">
-          <div class="settings-card-heading"><span class="settings-icon">♫</span><div><div class="eyebrow">SES VE İLETİŞİM</div><h2>Sesli iletişim</h2><p>Topluluklarda ses kaydı gönderme şu anda kullanılabilir. Canlı sesli odalar ise WebRTC sinyalizasyonu, TURN aktarımı ve katılımcı izinleriyle kurulmalı.</p></div></div>
-          <div class="mfa-status">Canlı sesli görüşme: Henüz etkin değil. Altyapı hazır olmadan çalışmayan bir arama düğmesi eklemiyorum.</div>
-        </section>
-      </section>
-      <section id="view-admin" class="view"><div class="page-heading"><div><div class="eyebrow">NEXORA MANAGEMENT</div><h1>Kurucu Paneli<span class="gradient-text">.</span></h1><p>Platformun genel durumunu buradan takip edebilirsin.</p></div></div><div class="admin-welcome card">♛ <div><strong>Kurucu erişimi doğrulandı</strong><p>Bu panel yalnızca kurucu hesabına gösterilir.</p></div></div><div class="admin-stats" id="admin-stats"></div><div class="card admin-members"><div class="section-row"><h2 class="section-title">Son katılan üyeler</h2><span class="muted">Kurucu görünümü</span></div><div id="admin-member-list" class="admin-member-list"><div class="loading">Yükleniyor...</div></div></div></section>
-    </main>
-    
-  </div>
-  <dialog id="member-manage-dialog" class="auth-dialog member-manage-dialog"><form id="member-manage-form" class="member-manage-box"><button type="button" class="dialog-close" id="member-manage-close">×</button><div class="eyebrow">TOPLULUK MODERASYONU</div><h2>Üyeyi yönet</h2><label>İşlem<select id="member-manage-action"><option value="role">Rol ata</option><option value="mute">Sustur</option><option value="unmute">Susturmayı kaldır</option><option value="ban">Topluluktan yasakla</option><option value="kick">Topluluktan çıkar</option></select></label><div id="member-role-fields" class="member-manage-fields"><label>Yetki seviyesi<select id="member-manage-role"><option value="member">Üye</option><option value="moderator">Moderatör</option><option value="admin">Yönetici</option></select></label><label>Özel rol<select id="member-custom-role"><option value="">Varsayılan rolü kullan</option></select></label><label>Görünen rol adı<input id="member-manage-role-name" maxlength="32" placeholder="Örn. Tasarım Ekibi"></label><label>Rol rengi<input id="member-manage-role-color" type="color" value="#B58AFF"></label></div><div id="member-duration-fields" class="member-manage-fields hidden"><label>Süre<select id="member-manage-duration"><option value="10">10 dakika</option><option value="60" selected>1 saat</option><option value="1440">1 gün</option><option value="10080">7 gün</option><option value="43200">30 gün</option></select></label></div><label>Not / Sebep<textarea id="member-manage-reason" maxlength="300" placeholder="İsteğe bağlı açıklama..."></textarea></label><div class="community-settings-actions"><button type="button" class="btn btn-quiet" onclick="document.getElementById('member-manage-dialog').close()">Vazgeç</button><button class="btn btn-primary" type="submit">İşlemi uygula</button></div></form></dialog>
-  <dialog id="profile-view-dialog" class="auth-dialog profile-view-dialog"><div class="profile-view-box"><button type="button" class="dialog-close" onclick="document.getElementById('profile-view-dialog').close()">×</button><div id="profile-view-content"><div class="loading">Profil yükleniyor...</div></div></div></dialog>
-  <dialog id="community-settings-dialog" class="auth-dialog community-settings-dialog"><form id="community-settings-form" class="community-settings-box"><button type="button" class="dialog-close" id="community-settings-close">×</button><div class="eyebrow">TOPLULUK YÖNETİMİ</div><h2>Topluluk ayarları</h2><p class="settings-intro">Topluluğunun görünümünü, sohbet kurallarını ve güvenliğini yönet.</p>
-    <section class="community-settings-section"><h3>Genel</h3><label>Topluluk adı<input id="community-setting-name" maxlength="48" required></label><label>Açıklama<textarea id="community-setting-description" maxlength="280"></textarea></label><label>Görünürlük<select id="community-setting-visibility"><option value="public">Herkese açık</option><option value="private">Gizli</option></select></label></section>
-    <section class="community-settings-section role-settings-entry"><h3>Roller ve izinler</h3><p>Her rol için ayrı ayrı kanal, mesaj, üye ve moderasyon yetkileri belirle.</p><button type="button" id="community-roles-open" class="btn btn-quiet">Rolleri ve izinleri yönet ↗</button></section>
-    <section class="community-settings-section"><h3>Güvenlik ve sohbet</h3><label class="setting-switch"><input id="community-profanity-filter" type="checkbox"><span><strong>Küfür / kelime filtresi</strong><small>Engelli kelimeleri içeren metin mesajlarını sunucu tarafında engeller.</small></span></label><label>Engelli kelimeler <small>(virgülle ayır)</small><textarea id="community-blocked-words" maxlength="1000" placeholder="örnek1, örnek2"></textarea></label><label>Yavaş mod<select id="community-slow-mode"><option value="0">Kapalı</option><option value="5">5 saniye</option><option value="10">10 saniye</option><option value="15">15 saniye</option><option value="30">30 saniye</option><option value="60">1 dakika</option><option value="300">5 dakika</option></select></label><label class="setting-switch"><input id="community-media-enabled" type="checkbox"><span><strong>Fotoğraf ve ses paylaşımı</strong><small>Kapalı olduğunda yeni medya gönderileri engellenir.</small></span></label></section>
-    <section class="community-settings-section danger-zone"><h3>Tehlikeli bölge</h3><p>Bu işlem topluluktaki tüm mesajları kalıcı olarak siler.</p><button type="button" id="community-clear-chat" class="btn btn-danger">Sohbet geçmişini temizle</button></section>
-    <div class="community-settings-actions"><button type="button" class="btn btn-quiet" onclick="document.getElementById('community-settings-dialog').close()">Vazgeç</button><button class="btn btn-primary" type="submit">Ayarları kaydet</button></div>
-  </form></dialog>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div>
+  <main class="shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="NEXORA ana sayfa"><span class="brand-icon">N</span><span>NEXORA<span class="dot">.</span></span></a>
+      <span class="top-note">PRIVATE COMMUNITY</span>
+    </header>
 
-  <dialog id="community-roles-dialog" class="auth-dialog community-roles-dialog"><div class="community-roles-box"><button type="button" class="dialog-close" id="community-roles-close">×</button><div class="eyebrow">TOPLULUK YÖNETİMİ</div><h2>Roller ve izinler</h2><p class="settings-intro">Özel roller oluştur, renklerini belirle ve her izni ayrı ayrı yönet.</p><div class="roles-manager-layout"><div class="roles-list-panel"><div class="section-row"><strong>Roller</strong><button id="role-create-open" class="btn btn-primary btn-small" type="button">+ Yeni rol</button></div><div id="community-role-list" class="community-role-list"><p class="empty-note">Roller yükleniyor...</p></div></div><form id="community-role-form" class="community-role-form"><input type="hidden" id="community-role-id"><label>Rol adı<input id="community-role-name" maxlength="32" required placeholder="Örn. Tasarımcı"></label><label>Rol rengi<input id="community-role-color" type="color" value="#8B9BB4"></label><div class="section-row"><strong>İzinler</strong><button type="button" id="role-clear-permissions" class="btn btn-quiet btn-small">Tümünü temizle</button></div><div id="community-role-permissions" class="community-role-permissions"></div><div class="community-settings-actions"><button type="button" id="role-cancel-edit" class="btn btn-quiet">Temizle</button><button type="submit" class="btn btn-primary">Rolü kaydet</button></div><p id="community-role-message" class="settings-help" role="status"></p></form></div></div></dialog>
-  <dialog id="global-search-dialog" class="auth-dialog global-search-dialog"><div class="global-search-box"><button type="button" class="dialog-close" id="global-search-close">×</button><div class="eyebrow">NEXORA KEŞİF</div><h2>Ne arıyorsun?</h2><div class="global-search-tabs"><button type="button" class="active" data-search-type="all">Tümü</button><button type="button" data-search-type="profiles">Profiller</button><button type="button" data-search-type="communities">Topluluklar</button></div><input id="global-search-input" type="search" maxlength="60" placeholder="İsim, kullanıcı adı veya topluluk..."><div id="global-search-results" class="global-search-results"><p class="empty-note">Aramaya başlamak için en az 2 karakter yaz.</p></div></div></dialog>
-  <dialog id="auth-dialog" class="auth-dialog"><form id="auth-form" class="auth-box"><button type="button" class="dialog-close" id="auth-close">×</button><div class="brand auth-brand"><span class="brand-mark">N</span><span>NEXORA<span class="brand-dot">.</span></span></div><div class="eyebrow" id="auth-eyebrow">TOPLULUĞA KATIL</div><h2 id="auth-title">Hesabını oluştur.</h2><p id="auth-subtitle">NEXORA'da kendi alanını keşfet.</p><label id="username-wrap">Kullanıcı adı<input id="auth-username" minlength="3" maxlength="24" pattern="[a-zA-Z0-9_]+" placeholder="ornek_kullanici"></label><label>E-posta<input id="auth-email" type="email" autocomplete="email" required placeholder="ornek@eposta.com"></label><label>Şifre<input id="auth-password" type="password" minlength="8" autocomplete="current-password" required placeholder="En az 8 karakter"></label><button id="auth-submit" class="btn btn-primary btn-wide" type="submit">Hesap oluştur</button><div id="auth-message" class="form-message" role="status"></div><p class="auth-switch"><span id="auth-switch-copy">Zaten hesabın var mı?</span> <button type="button" id="auth-switch">Giriş yap</button></p></form></dialog>
-  <dialog id="mfa-login-dialog" class="auth-dialog mfa-login-dialog"><form id="mfa-login-form" class="auth-box"><div class="brand auth-brand"><span class="brand-mark">N</span><span>NEXORA<span class="brand-dot">.</span></span></div><div class="eyebrow">EK GÜVENLİK KONTROLÜ</div><h2>Doğrulama kodu</h2><p>Authenticator uygulamandaki 6 haneli kodu girerek girişini tamamla.</p><label>6 haneli kod<input id="mfa-login-code" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" required autocomplete="one-time-code"></label><button class="btn btn-primary btn-wide" type="submit">Doğrula ve giriş yap</button><div id="mfa-login-message" class="form-message" role="status"></div></form></dialog>
+    <section id="gate-screen" class="gate-screen">
+      <div class="gate-orbit orbit-one"></div><div class="gate-orbit orbit-two"></div>
+      <div class="gate-card">
+        <div class="gate-symbol">N<span>.</span></div>
+        <div class="eyebrow"><i></i> NEXORA ACCESS</div>
+        <h1>Siteye Erişim İçin<br><span>Parola Giriniz?</span></h1>
+        <p>Devam etmek için erişim parolasını gir.</p>
+        <form id="gate-form">
+          <label for="gate-password">ERİŞİM PAROLASI</label>
+          <div class="password-wrap"><input id="gate-password" type="password" placeholder="Parolanı yaz..." autocomplete="off" required><button id="toggle-password" type="button" aria-label="Parolayı göster">◉</button></div>
+          <p id="gate-error" class="form-error" role="alert"></p>
+          <button class="primary-btn gate-submit" type="submit">Sohbete Gir <span>↗</span></button>
+        </form>
+        <div class="gate-foot"><span class="lock">⌑</span> Yalnızca parolayı bilenler erişebilir</div>
+      </div>
+    </section>
+
+    <section id="chat-screen" class="chat-screen hidden">
+      <div class="chat-heading">
+        <div><div class="eyebrow"><i></i> NEXORA COMMUNITY</div><h1>Instagram <span>Sohbeti.</span></h1><p>Instagram kullanıcı adlarını paylaş, topluluğu keşfet.</p></div>
+        <button id="lock-button" class="lock-button" type="button" title="Ekranı kilitle">⌑ <span>Kilitle</span></button>
+      </div>
+      <section class="chat-card">
+        <div class="chat-toolbar"><div class="live-indicator"><span class="live-dot"></span><div><strong>Genel Sohbet</strong><small id="connection-label">Bağlantı kuruluyor...</small></div></div><div class="online-tag"><span></span> CANLI</div></div>
+        <div id="message-list" class="message-list" aria-live="polite"><div class="empty-state"><div class="empty-icon">＠</div><strong>Henüz paylaşım yok</strong><span>İlk Instagram kullanıcı adını sen paylaş.</span></div></div>
+        <form id="message-form" class="composer">
+          <label for="message-input">INSTAGRAM KULLANICI ADI</label>
+          <div class="composer-row"><span class="at-symbol">@</span><input id="message-input" type="text" maxlength="30" placeholder="Instagram Kullanıcı Adı Yazınız" autocomplete="off" required><button id="send-button" class="send-button" type="submit" aria-label="Gönder">➤</button></div>
+          <div class="composer-bottom"><span>Harf, rakam, nokta ve alt çizgi kullanabilirsin.</span><span id="char-count">0/30</span></div>
+        </form>
+      </section>
+      <p class="privacy-note">Paylaştığın kullanıcı adı, bu parolayı bilen diğer katılımcılara görünür. Yalnızca paylaşmak istediğin hesabı gönder.</p>
+      <footer class="footer"><span>NEXORA<span class="dot">.</span></span><span>ONE SPACE. ONE COMMUNITY.</span></footer>
+    </section>
+  </main>
   <div id="toast" class="toast" role="status"></div>
 </body>
 </html>
