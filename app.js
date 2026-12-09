@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   const $ = (id) => document.getElementById(id);
-  const ACCESS_PASSWORD = "TargetForInstagram";
+  const ACCESS_PASSWORD_SHA256 = "18897f83e2f4620de106e3477708950bc188f32977fa69ee87fee9018936a7ae";
   const SESSION_KEY = "nexora_gate_unlocked";
   const cfg = window.NEXORA_CONFIG || {};
   const state = { db: null, channel: null, seen: new Set(), sending: false, toastTimer: null };
@@ -33,10 +33,12 @@
     $("gate-password").focus();
   };
 
-  $("gate-form").addEventListener("submit", (event) => {
+  $("gate-form").addEventListener("submit", async (event) => {
     event.preventDefault();
     const entered = $("gate-password").value;
-    if (entered !== ACCESS_PASSWORD) {
+    const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(entered));
+    const enteredHash = Array.from(new Uint8Array(digest), byte => byte.toString(16).padStart(2, "0")).join("");
+    if (enteredHash !== ACCESS_PASSWORD_SHA256) {
       $("gate-error").textContent = "Parola hatalı. Tekrar dene.";
       $("gate-password").select();
       return;
